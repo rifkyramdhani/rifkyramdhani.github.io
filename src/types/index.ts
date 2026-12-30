@@ -69,7 +69,8 @@ export interface ExperienceProps {
   startDate: string;
   endDate: string;
   current?: boolean;
-  summary: string[];
+  summary?: string[];
+  engagements?: { title: string; summary: string[] }[];
   tech?: string[];
 }
 

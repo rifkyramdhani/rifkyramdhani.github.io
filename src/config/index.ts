@@ -23,7 +23,7 @@ export const SITE_CONFIG: SiteConfig = {
     },
     {
       text: "Download CV",
-      href: "https://drive.google.com/drive/folders/1AmfNw2kJ1szqac4VIaiy7jh0TxM3jcDi?usp=share_link",
+      href: "/Rifky-Ramdhani-Resume.pdf",
     },
   ],
   socialImage: "/og.png",
@@ -40,7 +40,7 @@ export const SITE_CONTENT: SiteContent = {
       "Python Automation",
     ],
     summary:
-      "Data Engineer at Insignia with over 3 years of experience building and maintaining ETL pipelines, developing Python automation and optimizing SQL performance. Currently working with AWS, Databricks, Apache Airflow, dbt and Snowflake to build reliable, scalable and high-quality data platforms.",
+      "Data Engineer at Insignia with 3+ years of experience building ETL/ELT pipelines, automating workflows in Python and optimizing SQL performance. Recent consulting work covers a BigQuery-to-Snowflake migration with dbt, Databricks lakehouse use cases, and AWS Glue and Redshift optimization for banking and automotive clients.",
     email: "rifkyramdhani@gmail.com",
   },
   experience: [
@@ -51,44 +51,61 @@ export const SITE_CONTENT: SiteContent = {
       startDate: "Sep 2026",
       endDate: "Present",
       current: true,
-      summary: [
-        "Reviewed a client's legacy AWS Glue pipelines in a consulting engagement, analyzing Glue scripts, CloudWatch logs, CPU usage history and workflow dependencies.",
-        "Built an end-to-end data pipeline on Databricks.",
-        "Built a Databricks App with a React front end.",
-        "Ran a POC to rebuild an existing pipeline (MySQL → Airflow on Cloud Composer → Hive on GCP) as MySQL → Airflow on AWS EKS → S3 Iceberg → dbt → Snowflake.",
+      engagements: [
+        {
+          title: "Snowflake migration proof of concept, banking client",
+          summary: [
+            "Converted 143 BigQuery SQL jobs scheduled in Airflow into a single dbt project on Snowflake, reading Apache Iceberg tables on Amazon S3 ingested by a partner team; all models ran without errors on test data. Used Snowflake Cortex Code to assist the conversion.",
+            "Migrated 39 BigQuery scheduled queries to Snowflake, replacing clock-based schedules with dependency-based Task Graphs and building Dynamic Tables as an alternative.",
+            "Built Snowflake Semantic Views from the client's LookML and tested two Looker migration paths: lift and shift (keep LookML, convert its SQL to Snowflake) and modernization (rework LookML for Semantic Views).",
+          ],
+        },
+        {
+          title: "Databricks lakehouse use cases",
+          summary: [
+            "Built incremental pipelines with Auto Loader that ingest PDF documents and newly arriving event files from Amazon S3 into Medallion layers (Bronze, Silver, Gold), with PII masking.",
+            "Created AI/BI dashboards and a Databricks Apps portal with the AI team's Agent Bricks chatbot integrated.",
+            "Enabled chat over PDF documents stored in Unity Catalog volumes with a Genie Agent, and used Genie Code for AI-assisted development.",
+          ],
+        },
+        {
+          title:
+            "AWS Glue and Redshift optimization proposal, automotive client",
+          summary: [
+            "Analyzed 20 long-running AWS Glue jobs and their Redshift queries, tracing delays to full reloads, single-partition processing and workflow scheduling, with Claude Code assisting the analysis.",
+            "Proposed incremental loads, query rewrites and moving Redshift extract jobs outside business hours; projected to cut one key job from 5.4 hours to under 45 minutes.",
+          ],
+        },
       ],
       tech: [
-        "AWS Glue",
-        "CloudWatch",
-        "Databricks",
-        "React",
-        "Airflow",
-        "Cloud Composer",
-        "Hive",
-        "GCP",
-        "Amazon EKS",
-        "S3",
-        "Apache Iceberg",
-        "dbt",
         "Snowflake",
-        "MySQL",
+        "dbt",
+        "BigQuery",
+        "Airflow",
+        "Apache Iceberg",
+        "Looker (LookML)",
+        "Databricks",
+        "Auto Loader",
+        "Unity Catalog",
+        "Amazon S3",
+        "AWS Glue",
+        "Redshift",
       ],
     },
     {
-      company: "Bina Nusantara IT Division",
+      company: "Bina Nusantara University, IT Division",
       role: "Data Engineer",
       location: "West Jakarta, Indonesia",
       startDate: "Feb 2023",
       endDate: "Jun 2026",
       summary: [
-        "Optimized SQL queries in Microsoft SQL Server and PostgreSQL, improving ETL pipeline performance and reducing query execution time by up to 70%.",
-        "Developed a Python automation script that cleaned 595 GB of inactive cache data in Delman Data Lab, reducing storage usage by 94% and removing the need for manual maintenance.",
-        "Developed Python scripts to automate ETL monitoring and error recovery.",
-        "Monitored ETL pipelines in Azure Data Factory (ADF) and Google BigQuery to ensure reliable data processing, data quality and successful scheduled executions.",
-        "Helped migrate ETL processes from SQL Server Integration Services (SSIS) to Delman Data Lab.",
-        "Handled 10+ data engineering requests each month, building and updating ETL pipelines based on business requirements, including Full Load, Incremental Load and Delta Load implementations.",
-        "Developed Tableau dashboards and performed data validation to ensure accurate reporting and support business decisions.",
-        "Managed ETL job scheduling and collaborated with vendors and infrastructure teams to troubleshoot issues, deploy ETL improvements and optimize on-premises systems.",
+        "Cut query execution time by up to 70% by optimizing SQL in SQL Server and PostgreSQL ETL pipelines.",
+        "Reduced Delman Data Lab (ETL tool) storage usage by 94% with a Python script that cleaned 595 GB of inactive cache data, removing manual maintenance.",
+        "Sustained a 100% ETL job success rate with Python scripts for monitoring and automated error recovery.",
+        "Improved data quality and scheduled-run reliability of ETL pipelines in Azure Data Factory, Google BigQuery and Databricks.",
+        "Delivered 10+ data engineering requests per month, building and updating ETL pipelines (Full, Incremental and Delta Load) and helping migrate ETL from SSIS to Delman Data Lab.",
+        "Built Tableau dashboards and validated data to ensure accurate business reporting.",
+        "Scheduled ETL jobs; troubleshot and tuned on-premises systems with vendors and infrastructure teams.",
       ],
       tech: [
         "Python",
@@ -96,6 +113,7 @@ export const SITE_CONTENT: SiteContent = {
         "PostgreSQL",
         "Azure Data Factory",
         "BigQuery",
+        "Databricks",
         "SSIS",
         "Delman Data Lab",
         "Tableau",
@@ -120,6 +138,28 @@ export const SITE_CONTENT: SiteContent = {
   ],
   projects: [
     {
+      name: "Quick-Commerce Data Warehouse (Snowflake, dbt, Airflow)",
+      summary:
+        "Daily batch pipeline on synthetic data (315,000 orders, 1.2 million delivery events). Airflow orchestrates loads into Snowflake, and dbt builds incremental, deduplicated models with SCD Type 2 price history, reconciled against known correct answers. Adds near-real-time order status with Streams and Tasks, a Streamlit dashboard, and a Cortex Analyst chat on a Semantic View.",
+      links: [
+        {
+          text: "Documentation",
+          href: "https://github.com/rifkyramdhani/data-engineer-portfolio/tree/main/snowflake/quick-commerce-warehouse",
+        },
+      ],
+      image: "/project-quick-commerce.svg",
+      tags: [
+        "Snowflake",
+        "dbt",
+        "Apache Airflow",
+        "Streamlit",
+        "Cortex Analyst",
+        "Python",
+        "Docker",
+        "DuckDB",
+      ],
+    },
+    {
       name: "E-Commerce Data Engineering Pipeline (Microsoft Fabric)",
       summary:
         "End-to-end Medallion Architecture (Bronze, Silver, Gold) on Microsoft Fabric Lakehouse and Delta Lake. PySpark pipelines handle cleaning, de-duplication, null handling, timestamp standardization and feature engineering, and business-ready Gold tables are served to Power BI through Direct Lake.",
@@ -138,15 +178,6 @@ export const SITE_CONTENT: SiteContent = {
         "OneLake",
         "Power BI",
       ],
-    },
-    {
-      name: "Modern ELT Data Pipeline",
-      summary:
-        "An end-to-end ELT pipeline where Apache Airflow orchestrates ingestion into Snowflake, dbt models handle transformation, and automated data quality tests guard the output.",
-      status: "In progress",
-      image: "/project-elt.svg",
-      links: [],
-      tags: ["Python", "SQL", "Apache Airflow", "dbt", "Snowflake"],
     },
     {
       name: "E-Commerce Business Performance with SQL",
@@ -207,31 +238,52 @@ export const SITE_CONTENT: SiteContent = {
   ],
   skills: [
     {
-      title: "Data Pipeline & Orchestration",
+      title: "Programming Languages",
       items: [
-        "Apache Airflow",
-        "dbt",
-        "Delman Data Lab",
-        "SQL Server Integration Services (SSIS)",
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "SQL Server",
+        "MySQL",
+        "Oracle",
+        "PySpark",
+        "Spark SQL",
       ],
     },
     {
-      title: "Programming & Databases",
-      items: ["Python", "SQL", "PostgreSQL", "SQL Server", "MySQL", "Oracle"],
+      title: "Data Pipelines & Orchestration",
+      items: [
+        "Apache Airflow",
+        "dbt",
+        "SQL Server Integration Services (SSIS)",
+        "Delman Data Lab",
+      ],
     },
     {
-      title: "Cloud & Data Platform",
+      title: "Cloud & Data Platforms",
       items: [
-        "Microsoft Fabric",
-        "Snowflake",
-        "Azure Data Factory",
+        "Snowflake (Iceberg Tables, Tasks, Streams, Dynamic Tables)",
         "Databricks",
+        "AWS (S3, Glue, Redshift)",
         "Google BigQuery",
-        "AWS Glue",
-        "Amazon S3 / Apache Iceberg",
-        "Amazon EKS",
-        "Cloud Composer",
-        "Hive",
+        "Azure Data Factory",
+        "Microsoft Fabric",
+        "Apache Iceberg",
+        "Delta Lake",
+      ],
+    },
+    {
+      title: "Databricks",
+      items: [
+        "Auto Loader",
+        "Lakeflow Spark Declarative Pipelines",
+        "Unity Catalog",
+        "Asset Bundles",
+        "AI/BI Dashboards",
+        "Databricks Apps",
+        "Genie Agents",
+        "Agent Bricks (integration)",
+        "Serverless SQL",
       ],
     },
     {
@@ -239,25 +291,51 @@ export const SITE_CONTENT: SiteContent = {
       items: [
         "ETL / ELT",
         "Full / Incremental / Delta Load",
+        "Medallion Architecture",
         "Data Validation",
+        "Data Governance (PII Masking, Row-Level Security)",
         "Data Migration",
         "SQL Query Optimization",
         "Agile (Scrum / Waterfall)",
       ],
     },
     {
-      title: "Version Control & Tools",
-      items: ["Git", "GitHub", "GitLab", "Docker"],
+      title: "BI & Semantic Layer",
+      items: [
+        "Snowflake Semantic Views",
+        "Cortex Analyst",
+        "Looker (LookML)",
+        "Tableau",
+        "Power BI",
+        "Streamlit",
+      ],
     },
     {
-      title: "BI & Visualization",
-      items: ["Tableau", "Power BI", "Looker Studio"],
+      title: "Tools & Collaboration",
+      items: ["Git", "GitHub", "GitLab", "Jira", "Docker"],
+    },
+    {
+      title: "AI-Assisted Development",
+      items: [
+        "Claude Code",
+        "Codex",
+        "Snowflake Cortex Code",
+        "Databricks Genie Code",
+        "Antigravity",
+      ],
     },
   ],
   certifications: [
     {
       title: "Certifications",
       items: [
+        {
+          name: "Forward Program",
+          issuer: "McKinsey.org",
+          year: "2026",
+          logo: "/mckinsey-logo.jpg",
+          href: "https://www.credly.com/badges/c5fb0d30-43eb-4154-baaf-bd2b836a14b3/linked_in_profile",
+        },
         {
           name: "Apache Airflow 3 Fundamentals",
           issuer: "Astronomer",
@@ -338,8 +416,8 @@ export const SITE_CONTENT: SiteContent = {
   ],
   about: {
     description: [
-      "I'm a Data Engineer at Insignia with over 3 years of experience building and maintaining ETL pipelines, writing Python automation and optimizing SQL performance. I care about pipelines that run reliably without anyone watching them.",
-      "Today I work across AWS, Databricks, Apache Airflow, dbt and Snowflake, from reviewing existing pipelines to building and prototyping new ones. Before that, at Bina Nusantara IT Division, I worked with Azure Data Factory, Google BigQuery, Microsoft SQL Server and PostgreSQL.",
+      "I'm a Data Engineer at Insignia with 3+ years of experience building ETL/ELT pipelines, automating workflows in Python and optimizing SQL performance. I care about pipelines that run reliably without anyone watching them.",
+      "Today I work on consulting projects for banking and automotive clients: a BigQuery-to-Snowflake migration proof of concept with dbt, Databricks lakehouse use cases, and an AWS Glue and Redshift optimization proposal. Before that, at the Bina Nusantara University IT Division, I worked with SQL Server, PostgreSQL, Azure Data Factory, Google BigQuery and Databricks.",
       "I hold an Apache Airflow certification and a Bachelor's degree in Information Systems from Bina Nusantara University, and I keep learning through hands-on projects.",
     ],
   },
