@@ -139,6 +139,7 @@ export const SITE_CONTENT: SiteContent = {
   projects: [
     {
       name: "Quick-Commerce Data Warehouse (Snowflake, dbt, Airflow)",
+      year: "2026",
       summary:
         "Daily batch pipeline on synthetic data (315,000 orders, 1.2 million delivery events). Airflow orchestrates loads into Snowflake, and dbt builds incremental, deduplicated models with SCD Type 2 price history, reconciled against known correct answers. Adds near-real-time order status with Streams and Tasks, a Streamlit dashboard, and a Cortex Analyst chat on a Semantic View.",
       links: [
@@ -161,6 +162,7 @@ export const SITE_CONTENT: SiteContent = {
     },
     {
       name: "E-Commerce Data Engineering Pipeline (Microsoft Fabric)",
+      year: "2026",
       summary:
         "End-to-end Medallion Architecture (Bronze, Silver, Gold) on Microsoft Fabric Lakehouse and Delta Lake. PySpark pipelines handle cleaning, de-duplication, null handling, timestamp standardization and feature engineering, and business-ready Gold tables are served to Power BI through Direct Lake.",
       links: [
@@ -181,6 +183,7 @@ export const SITE_CONTENT: SiteContent = {
     },
     {
       name: "E-Commerce Business Performance with SQL",
+      year: "2022",
       summary:
         "Analysis of annual customer activity, product category performance and payment method usage using PostgreSQL, built for the Rakamin Academy Data Science Bootcamp.",
       links: [
@@ -194,6 +197,7 @@ export const SITE_CONTENT: SiteContent = {
     },
     {
       name: "Machine Learning: E-Commerce Customer Churn Prediction",
+      year: "2022",
       summary:
         "An end-to-end customer churn prediction model covering business understanding, data preprocessing, model evaluation and business recommendations, built for the Rakamin Academy Data Science Bootcamp final project.",
       links: [
@@ -207,6 +211,7 @@ export const SITE_CONTENT: SiteContent = {
     },
     {
       name: "Tableau Analytics Portfolio",
+      year: "2022, 2026",
       summary:
         "Three interactive Tableau dashboards on public datasets: Netflix content, US flight delays, and global energy and CO₂ emissions.",
       links: [
@@ -224,6 +229,7 @@ export const SITE_CONTENT: SiteContent = {
     },
     {
       name: "Image Classification with TensorFlow",
+      year: "2022",
       summary:
         "A CNN built with TensorFlow that predicts rock, paper and scissors hand gestures, trained in Python on Google Colab.",
       links: [

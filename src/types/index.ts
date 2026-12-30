@@ -28,6 +28,7 @@ export interface HeroProps {
 
 export interface ProjectProps {
   name: string;
+  year: string;
   summary: string;
   image?: string;
   status?: string;

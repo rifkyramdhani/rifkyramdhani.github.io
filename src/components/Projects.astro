@@ -13,7 +13,7 @@ const { projects } = Astro.props;
 <Section id="projects" eyebrow="projects" title="Things I've built.">
   <div class="grid gap-5 md:grid-cols-2">
     {
-      projects.map(({ name, summary, image, status, tags, links }, i) => (
+      projects.map(({ name, year, summary, image, status, tags, links }, i) => (
         <article
           class:list={["card spot reveal group flex flex-col"]}
           style={`--d:${(i % 2) * 100}ms`}
@@ -52,6 +52,7 @@ const { projects } = Astro.props;
                   {status}
                 </span>
               )}
+              <span class="ml-auto text-muted">{year}</span>
             </p>
             <h3 class="font-display text-2xl leading-tight font-bold md:text-3xl">
               {name}
